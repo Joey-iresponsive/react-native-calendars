@@ -54,27 +54,25 @@ const EventBlock = (props: EventBlockProps) => {
   }, [index, onPress]);
 
   return (
-    <TouchableOpacity testID={props.testID} activeOpacity={0.9} onPress={_onPress} style={[styles.event, eventStyle]}>
-      {renderEvent ? (
-        renderEvent(event)
-      ) : (
-        <View>
-          <Text numberOfLines={1} style={styles.eventTitle}>
+   <TouchableOpacity testID={props.testID} activeOpacity={0.9} onPress={_onPress} style={[styles.event, eventStyle, {marginLeft:5, borderRadius:10}]}>
+		{renderEvent ? (renderEvent(event)) :
+			(	
+				<View style={{ flexDirection: "row", justifyContent:"space-between", width:"100%" }}>
+					<View style={{ flexDirection: "row", gap: 10,}}>
+						{<Text style={{ color: "#0088FF", fontWeight: "bold" }} numberOfLines={1}>
+							{new XDate(event.start).toString(formatTime)} - {new XDate(event.end).toString(formatTime)}
+						</Text>
+						}
+						{numberOfLines > 1 ? (<Text numberOfLines={numberOfLines - 1} style={{ color: "#0088FF", }}>
+							{event.summary || ' '}
+						</Text>) : null}
+					</View>
+					<Text numberOfLines={1} style={{color:"#0088FF"}}>
             {event.title || 'Event'}
           </Text>
-          {numberOfLines > 1 ? (
-            <Text numberOfLines={numberOfLines - 1} style={[styles.eventSummary]}>
-              {event.summary || ' '}
-            </Text>
-          ) : null}
-          {numberOfLines > 2 ? (
-            <Text style={styles.eventTimes} numberOfLines={1}>
-              {new XDate(event.start).toString(formatTime)} - {new XDate(event.end).toString(formatTime)}
-            </Text>
-          ) : null}
-        </View>
-      )}
-    </TouchableOpacity>
+				</View>
+			)}
+	</TouchableOpacity>
   );
 };
 
